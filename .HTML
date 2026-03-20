@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract de Muncă - SC OMERTA SRL</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Satisfy&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .contract-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border-radius: 5px;
+            position: relative;
+        }
+        
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 120px;
+            color: rgba(139, 0, 0, 0.05);
+            font-weight: bold;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* HEADER CU SEMNĂTURĂ DIRECTOR */
+        .header {
+            text-align: center;
+            border-bottom: 3px double #8b0000;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .header-stamp {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #8b0000;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 8px;
+            color: #8b0000;
+            font-weight: bold;
+            transform: rotate(-12deg);
+            background: radial-gradient(circle, transparent 50%, rgba(139,0,0,0.05) 100%);
+            position: relative;
+        }
+        
+        .header-stamp::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            border: 2px solid #8b0000;
+            border-radius: 50%;
+        }
+        
+        .header-stamp-icon {
+            font-size: 20px;
+            margin: 3px 0;
+        }
+        
+        .header-signature {
+            text-align: right;
+        }
+        
+        .header-signature-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 28px;
+            color: #1a1a8b;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+        
+        .header-signature-name {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .logo {
+            font-size: 42px;
+            color: #8b0000;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 24px;
+            color: #333;
+            margin-top: 5px;
+        }
+        
+        .club-name {
+            font-size: 18px;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1a1a2e;
+            font-size: 28px;
+            margin: 30px 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section {
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            background: #8b0000;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+        
+        .field {
+            display: flex;
+            margin: 10px 0;
+            align-items: center;
+        }
+        
+        .field label {
+            min-width: 200px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .field input, .field select, .field textarea {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-bottom: 2px solid #8b0000;
+            font-size: 14px;
+            background: #f9f9f9;
+            font-family: inherit;
+        }
+        
+        .field input:focus, .field select:focus, .field textarea:focus {
+            outline: none;
+            background: #fff5f5;
+        }
+        
+        .article {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #8b0000;
+        }
+        
+        .article-title {
+            font-weight: bold;
+            color: #8b0000;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        .article ul {
+            margin-left: 20px;
+        }
+        
+        .article li {
+            margin: 8px 0;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        .important {
+            background: #fff0f0;
+            border: 2px solid #8b0000;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+            color: #8b0000;
+        }
+        
+        .warning-box {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box h3 {
+            color: #ff4444;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        
+        .warning-box ul {
+            margin-left: 20px;
+        }
+        
+        .warning-box li {
+            margin: 8px 0;
+            color: #ddd;
+        }
+        
+        .confidential {
+            background: linear-gradient(45deg, #8b0000, #5c0000);
+            color: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .confidential::before {
+            content: "🔒";
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 40px;
+            opacity: 0.3;
+        }
+        
+        .confidential h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+        
+        .confidential-content {
+            margin: 15px 0;
+        }
+        
+        .confidential-content p {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .hours-box {
+            background: rgba(0,0,0,0.3);
+            border: 2px solid #ffd700;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            border-radius: 5px;
+        }
+        
+        .hours-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hours-text {
+            font-size: 14px;
+            color: #fff;
+            margin-top: 5px;
+        }
+        
+        .threat-warning {
+            background: #2d0000;
+            border: 2px solid #ff0000;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .threat-warning h4 {
+            color: #ff4444;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .threat-warning p {
+            color: #ffcccc;
+            line-height: 1.6;
+        }
+        
+        /* FIȘA MEDICALĂ */
+        .medical-section {
+            background: linear-gradient(145deg, #e8f5e9, #c8e6c9);
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .medical-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #4caf50;
+        }
+        
+        .medical-icon {
+            font-size: 40px;
+        }
+        
+        .medical-title {
+            font-size: 22px;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        
+        .medical-subtitle {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .medical-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .medical-question {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .medical-question.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .medical-question label {
+            display: block;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .medical-question input[type="text"],
+        .medical-question textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+        
+        .medical-question textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .medical-question input:focus,
+        .medical-question textarea:focus {
+            outline: none;
+            border-color: #4caf50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+        
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .medical-note {
+            background: #fff3e0;
+            border: 1px solid #ff9800;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #e65100;
+        }
+        
+        /* SIGNATURES SECTION */
+        .signatures-section {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 3px double #8b0000;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .signatures-title {
+            text-align: center;
+            font-size: 18px;
+            color: #8b0000;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .signatures {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .signature-box {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+        
+        .signature-box.director {
+            background: linear-gradient(145deg, #fff9f0, #fff5e6);
+            border: 2px solid #8b0000;
+        }
+        
+        .signature-role {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+        
+        .signature-area {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        
+        .director-signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: #1a1a8b;
+            transform: rotate(-3deg);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .director-signature::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #1a1a8b, #1a1a8b, transparent);
+        }
+        
+        .signature-name {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+            margin-top: 15px;
+        }
+        
+        .signature-title {
+            color: #8b0000;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .signature-details {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .stamp-container {
+            position: relative;
+            margin: 15px auto;
+            width: 130px;
+            height: 130px;
+        }
+        
+        .stamp {
+            width: 130px;
+            height: 130px;
+            border: 4px solid #8b0000;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 10px;
+            color: #8b0000;
+            font-weight: bold;
+            transform: rotate(-12deg);
+            background: radial-gradient(circle, transparent 50%, rgba(139,0,0,0.05) 100%);
+            position: relative;
+        }
+        
+        .stamp::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 2px solid #8b0000;
+            border-radius: 50%;
+        }
+        
+        .stamp-icon {
+            font-size: 24px;
+            margin: 5px 0;
+        }
+        
+        .stamp-text {
+            font-size: 8px;
+            letter-spacing: 1px;
+        }
+        
+        /* CANVAS PENTRU SEMNĂTURĂ */
+        .signature-canvas-container {
+            position: relative;
+            margin: 15px auto;
+        }
+        
+        .signature-canvas {
+            border: 2px solid #333;
+            border-radius: 8px;
+            background: #fffef5;
+            cursor: crosshair;
+            touch-action: none;
+        }
+        
+        .signature-canvas-label {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #999;
+            pointer-events: none;
+        }
+        
+        .canvas-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .canvas-btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+        
+        .canvas-btn.clear {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .canvas-btn.clear:hover {
+            background: #cc0000;
+        }
+        
+        .canvas-btn.confirm {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .canvas-btn.confirm:hover {
+            background: #388e3c;
+        }
+        
+        .signature-instructions {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #1565c0;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .signature-status {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .signature-status.unsigned {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .signature-status.signed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .date-field {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .date-field input {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .contract-number {
+            background: #f0f0f0;
+            padding: 10px 20px;
+            display: inline-block;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        /* FOOTER STAMP AND SIGNATURE */
+        .footer-official {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+            padding: 20px;
+            background: linear-gradient(145deg, #fff9f0, #fff5e6);
+            border: 2px solid #8b0000;
+            border-radius: 10px;
+        }
+        
+        .footer-stamp {
+            width: 100px;
+            height: 100px;
+            border: 3px solid #8b0000;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 8px;
+            color: #8b0000;
+            font-weight: bold;
+            transform: rotate(15deg);
+            background: radial-gradient(circle, transparent 50%, rgba(139,0,0,0.05) 100%);
+            position: relative;
+        }
+        
+        .footer-stamp::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            right: 5px;
+            bottom: 5px;
+            border: 2px solid #8b0000;
+            border-radius: 50%;
+        }
+        
+        .footer-signature-box {
+            text-align: center;
+        }
+        
+        .footer-signature-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 36px;
+            color: #1a1a8b;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+        
+        .footer-signature-info {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .contract-container {
+                box-shadow: none;
+            }
+            .print-btn, .canvas-buttons, .signature-instructions {
+                display: none;
+            }
+            .signature-canvas {
+                border: 1px solid #ccc;
+            }
+        }
+        
+        .print-btn {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 15px 30px;
+            background: #8b0000;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+        
+        .print-btn:hover {
+            background: #5c0000;
+        }
+
+        .validity-seal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            border: 3px solid #ffd700;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #8b0000;
+            font-weight: bold;
+            transform: rotate(15deg);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .validity-seal span {
+            font-size: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .signatures {
+                flex-direction: column;
+            }
+            .medical-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-top {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contract-container">
+        <div class="watermark">OMERTA</div>
+        
+        <div class="validity-seal">
+            <span>✓</span>
+            VALID
+        </div>
+        
+        <!-- HEADER CU ȘTAMPILĂ ȘI SEMNĂTURĂ -->
+        <div class="header">
+            <div class="header-top">
+                <!-- Ștampila stânga -->
+                <div class="header-stamp">
+                    <div class="stamp-text">SC OMERTA SRL</div>
+                    <div class="header-stamp-icon">☠</div>
+                    <div class="stamp-text">CLUBUL VANILLA</div>
+                </div>
+                
+                <!-- Logo central -->
+                <div>
+                    <div class="logo">☠ SC OMERTA SRL ☠</div>
+                    <div class="subtitle">Clubul Vanilla</div>
+                    <div class="club-name">"Tăcerea este de aur"</div>
+                </div>
+                
+                <!-- Semnătura dreapta -->
+                <div class="header-signature">
+                    <div class="header-signature-text">Creed Assasin</div>
+                    <div class="header-signature-name">Director General</div>
+                </div>
+            </div>
+        </div>
+        
+        <h1>📋 Contract Individual de Muncă</h1>
+        
+        <div class="contract-number">
+            CONTRACT NR: OMR-<span id="contractNr">____</span>/2024
+        </div>
+        
+        <div class="section">
+            <div class="section-title">I. Părțile Contractante</div>
+            
+            <div class="article">
+                <div class="article-title">ANGAJATOR:</div>
+                <p><strong>SC OMERTA SRL - Clubul Vanilla</strong></p>
+                <p>CUI (IC): OMERTA-001</p>
+                <p>Sediul: Los Santos, San Andreas</p>
+                <p>Director General: <strong>Creed Assasin</strong></p>
+            </div>
+            
+            <div class="article">
+                <div class="article-title">ANGAJAT:</div>
+                <div class="field">
+                    <label>Nume și Prenume (IC):</label>
+                    <input type="text" id="numePrenume" placeholder="Completează aici...">
+                </div>
+                <div class="field">
+                    <label>ID Jucător:</label>
+                    <input type="text" id="idJucator" placeholder="ID-ul din joc...">
+                </div>
+                <div class="field">
+                    <label>Număr de telefon (IC):</label>
+                    <input type="text" placeholder="Telefonul din joc...">
+                </div>
+                <div class="field">
+                    <label>Data nașterii (IC):</label>
+                    <input type="date" id="dataNasterii">
+                </div>
+                <div class="field">
+                    <label>Data angajării:</label>
+                    <input type="date" id="dataAngajarii">
+                </div>
+                <div class="field">
+                    <label>Funcția:</label>
+                    <input type="text" placeholder="Ex: Barman, Bodyguard, Manager...">
+                </div>
+            </div>
+        </div>
+        
+        <!-- FIȘA MEDICALĂ -->
+        <div class="medical-section">
+            <div class="medical-header">
+                <div class="medical-icon">🏥</div>
+                <div>
+                    <div class="medical-title">FIȘĂ MEDICALĂ - EVALUARE SĂNĂTATE</div>
+                    <div class="medical-subtitle">Completați cu sinceritate - Informații confidențiale</div>
+                </div>
+            </div>
+            
+            <div class="medical-grid">
+                <div class="medical-question">
+                    <label>📊 Grupa sanguină:</label>
+                    <input type="text" placeholder="Ex: A+, B-, O+, AB+...">
+                </div>
+                
+                <div class="medical-question">
+                    <label>📏 Înălțime / Greutate:</label>
+                    <input type="text" placeholder="Ex: 180cm / 75kg">
+                </div>
+                
+                <div class="medical-question">
+                    <label>💊 Suferiți de vreo boală cronică?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="boalaCronica" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="boalaCronica" value="da"> Da
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Dacă da, specificați..." style="margin-top: 8px;">
+                </div>
+                
+                <div class="medical-question">
+                    <label>💉 Aveți alergii cunoscute?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="alergii" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="alergii" value="da"> Da
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Dacă da, la ce anume..." style="margin-top: 8px;">
+                </div>
+                
+                <div class="medical-question">
+                    <label>🚬 Fumător?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="fumator" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="fumator" value="ocazional"> Ocazional
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="fumator" value="da"> Da
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="medical-question">
+                    <label>🍺 Consumați alcool?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="alcool" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="alcool" value="ocazional"> Ocazional
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="alcool" value="frecvent"> Frecvent
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="medical-question">
+                    <label>🩺 Ați suferit intervenții chirurgicale?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="interventii" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="interventii" value="da"> Da
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Dacă da, specificați..." style="margin-top: 8px;">
+                </div>
+                
+                <div class="medical-question">
+                    <label>🧠 Probleme psihologice/psihiatrice?</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="psihologic" value="nu"> Nu
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="psihologic" value="da"> Da
+                        </label>
+                    </div>
+                    <input type="text" placeholder="Dacă da, specificați..." style="margin-top: 8px;">
+                </div>
+                
+                <div class="medical-question full-width">
+                    <label>💊 Luați medicamente în mod regulat?</label>
+                    <textarea placeholder="Enumerați medicamentele pe care le luați zilnic/săptămânal..."></textarea>
+                </div>
+                
+                <div class="medical-question full-width">
+                    <label>🚨 Persoană de contact în caz de urgență:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;">
+                        <input type="text" placeholder="Nume și prenume...">
+                        <input type="text" placeholder="Număr de telefon...">
+                    </div>
+                </div>
+                
+                <div class="medical-question full-width">
+                    <label>📝 Alte informații medicale relevante:</label>
+                    <textarea placeholder="Orice altă informație despre starea dumneavoastră de sănătate..."></textarea>
+                </div>
+            </div>
+            
+            <div class="medical-note">
+                ⚠️ <strong>IMPORTANT:</strong> Toate informațiile medicale sunt confidențiale și vor fi folosite exclusiv în caz de urgență sau pentru asigurarea siguranței la locul de muncă.
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">II. Drepturile Angajatului</div>
+            <div class="article">
+                <ul>
+                    <li>✅ Dreptul la un salariu corespunzător funcției ocupate, plătit la timp</li>
+                    <li>✅ Dreptul la respect și tratament egal din partea conducerii și colegilor</li>
+                    <li>✅ Dreptul la protecție în cazul conflictelor cu clienții sau persoane externe</li>
+                    <li>✅ Dreptul la pauze regulate în timpul programului de lucru</li>
+                    <li>✅ Dreptul la promovare în funcție de performanțe și loialitate</li>
+                    <li>✅ Dreptul la bonusuri pentru performanțe excepționale</li>
+                    <li>✅ Dreptul de a solicita echipament necesar pentru îndeplinirea sarcinilor</li>
+                    <li>✅ Dreptul la zile libere, cu anunț prealabil de minim 24 ore</li>
+                    <li>✅ Dreptul la asistență din partea organizației în cazul arestării (dacă acțiunea a fost în interes de serviciu)</li>
+                    <li>✅ Dreptul la acces în zonele VIP ale clubului</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">III. Obligațiile Angajatului</div>
+            <div class="article">
+                <ul>
+                    <li>📌 Să respecte programul de lucru stabilit de conducere</li>
+                    <li>📌 Să execute sarcinile primite de la superiori cu profesionalism</li>
+                    <li>📌 Să mențină o atitudine respectuoasă față de clienți și colegi</li>
+                    <li>📌 Să păstreze curățenia și ordinea în locația de muncă</li>
+                    <li>📌 Să raporteze orice incident sau situație suspectă conducerii</li>
+                    <li>📌 Să poarte uniforma/ținuta stabilită de club</li>
+                    <li>📌 Să nu consume substanțe interzise în timpul programului</li>
+                    <li>📌 Să fie prezent la ședințele și evenimentele obligatorii</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="warning-box">
+            <h3>⛔ INTERDICȚII ABSOLUTE</h3>
+            <ul>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să jefuiască magazine sau alte locații comerciale</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să jefuiască persoane (civili, turiști, alți jucători)</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să participe la activități ilegale în numele clubului fără aprobare</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să fure din casa de marcat sau din bunurile clubului</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să agreseze clienții fără motiv justificat</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să colaboreze cu organizații rivale</li>
+                <li>🚫 <strong>Este STRICT INTERZIS</strong> să furnizeze informații despre club către poliție sau alte entități</li>
+            </ul>
+            <p style="margin-top: 15px; text-align: center; color: #ff6666;">
+                ⚠️ Încălcarea acestor reguli duce la CONCEDIERE IMEDIATĂ și posibile consecințe IC ⚠️
+            </p>
+        </div>
+        
+        <div class="confidential">
+            <h3>🔒 CLAUZA DE CONFIDENȚIALITATE ȘI NON-AMENINȚARE</h3>
+            
+            <div class="confidential-content">
+                <p>Prin semnarea acestui contract, angajatul se obligă să păstreze <strong>SECRETUL ABSOLUT</strong> cu privire la:</p>
+                <br>
+                <p>• Identitatea membrilor și a conducerii SC OMERTA SRL</p>
+                <p>• Activitățile, planurile și strategiile organizației</p>
+                <p>• Locațiile, rutele și procedurile interne</p>
+                <p>• Informațiile financiare și parteneriatele comerciale</p>
+                <p>• Orice altă informație obținută în timpul angajării</p>
+            </div>
+            
+            <div class="hours-box">
+                <div class="hours-number">300</div>
+                <div class="hours-text">ORE DE PĂSTRARE A SECRETULUI DUPĂ ÎNCETAREA CONTRACTULUI</div>
+                <p style="margin-top: 10px; font-size: 12px;">
+                    Această obligație de confidențialitate rămâne valabilă și activă pentru o perioadă de <strong>300 ORE (IC)</strong> 
+                    de la data încetării contractului de muncă, indiferent de motivul încetării.
+                </p>
+            </div>
+            
+            <div class="threat-warning">
+                <h4>⚠️ CLAUZA DE NON-AMENINȚARE</h4>
+                <p>
+                    Angajatul se obligă să <strong>NU ADUCĂ AMENINȚĂRI</strong> de niciun fel împotriva:
+                </p>
+                <ul style="margin: 10px 0 10px 20px; color: #ffcccc;">
+                    <li>SC OMERTA SRL și Clubului Vanilla</li>
+                    <li>Directorului Creed Assasin</li>
+                    <li>Oricărui angajat sau colaborator al clubului</li>
+                    <li>Membrilor familiilor angajaților</li>
+                    <li>Proprietăților și bunurilor clubului</li>
+                </ul>
+                <p style="margin-top: 10px;">
+                    <strong>Această obligație este valabilă timp de 300 ORE după încetarea contractului.</strong>
+                    Orice amenințare va fi considerată o încălcare gravă și va fi sancționată conform regulamentului intern.
+                </p>
+            </div>
+            
+            <p style="text-align: center; margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.2); border-radius: 5px;">
+                🔴 <strong>ATENȚIE:</strong> Divulgarea secretelor sau aducerea de amenințări 
+                în cele 300 de ore va fi considerată TRĂDARE și va fi sancționată conform codului intern OMERTA. 🔴
+            </p>
+        </div>
+        
+        <div class="important">
+            ☠️ "OMERTA" - Codul tăcerii este sacru. Ceea ce se întâmplă în Vanilla, rămâne în Vanilla. ☠️
+        </div>
+        
+        <div class="section">
+            <div class="section-title">IV. Sancțiuni</div>
+            <div class="article">
+                <div class="article-title">Pentru încălcarea regulilor se aplică:</div>
+                <ul>
+                    <li><strong>Avertisment verbal</strong> - pentru abateri minore (prima abatere)</li>
+                    <li><strong>Avertisment scris</strong> - pentru abateri repetate</li>
+                    <li><strong>Suspendare temporară</strong> - pentru abateri grave</li>
+                    <li><strong>Retrogradare</strong> - pentru neîndeplinirea atribuțiilor</li>
+                    <li><strong>Concediere</strong> - pentru încălcări grave sau repetate</li>
+                    <li><strong>Blacklist permanent</strong> - pentru trădare sau divulgarea secretelor</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">V. Încetarea Contractului</div>
+            <div class="article">
+                <p>Contractul poate înceta prin:</p>
+                <ul>
+                    <li>Demisie (cu preaviz de 3 zile IC)</li>
+                    <li>Concediere pentru abateri disciplinare</li>
+                    <li>Acord mutual între părți</li>
+                    <li>Inactivitate prelungită (peste 7 zile fără anunț)</li>
+                </ul>
+                <br>
+                <p><strong>NOTĂ IMPORTANTĂ:</strong> La încetarea contractului, angajatul trebuie să returneze toate bunurile primite (chei, uniforme, vehicule de serviciu, arme) și să respecte în continuare clauza de confidențialitate și non-amenințare pentru <strong>300 ORE</strong>.</p>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">VI. Dispoziții Finale</div>
+            <div class="article">
+                <p>Prin semnarea prezentului contract, ambele părți confirmă că au citit, înțeles și acceptă toate clauzele menționate mai sus.</p>
+                <br>
+                <p>Angajatul declară că a fost informat cu privire la:</p>
+                <ul>
+                    <li>Obligația de a păstra secretele clubului timp de <strong>300 ore</strong> după încetarea contractului</li>
+                    <li>Interdicția de a aduce amenințări împotriva clubului și angajaților timp de <strong>300 ore</strong></li>
+                    <li>Consecințele încălcării acestor obligații</li>
+                </ul>
+                <br>
+                <p>Acest contract intră în vigoare la data semnării și este valabil pe perioadă nedeterminată.</p>
+            </div>
+        </div>
+        
+        <!-- SECȚIUNEA DE SEMNĂTURI -->
+        <div class="signatures-section">
+            <div class="signatures-title">✍️ Semnăturile Părților Contractante</div>
+            
+            <div class="signatures">
+                <!-- SEMNĂTURA DIRECTOR -->
+                <div class="signature-box director">
+                    <div class="signature-role">ANGAJATOR - DIRECTOR GENERAL</div>
+                    
+                    <div class="stamp-container">
+                        <div class="stamp">
+                            <div class="stamp-text">SC OMERTA SRL</div>
+                            <div class="stamp-icon">☠</div>
+                            <div class="stamp-text">CLUBUL VANILLA</div>
+                            <div class="stamp-text">LOS SANTOS</div>
+                        </div>
+                    </div>
+                    
+                    <div class="signature-area">
+                        <div class="director-signature">Creed Assasin</div>
+                    </div>
+                    
+                    <div class="signature-name">CREED ASSASIN</div>
+                    <div class="signature-title">Director General</div>
+                    <div class="signature-details">SC OMERTA SRL</div>
+                    
+                    <div class="date-field">
+                        <span>Data:</span>
+                        <input type="date" id="dataDirector">
+                    </div>
+                </div>
+                
+                <!-- SEMNĂTURA ANGAJAT CU CANVAS -->
+                <div class="signature-box">
+                    <div class="signature-role">ANGAJAT</div>
+                    
+                    <div class="signature-instructions">
+                        ✍️ <strong>Instrucțiuni:</strong> Țineți click stânga apăsat și desenați semnătura în caseta de mai jos
+                    </div>
+                    
+                    <div class="signature-canvas-container">
+                        <canvas id="signatureCanvas" class="signature-canvas" width="280" height="120"></canvas>
+                        <div class="signature-canvas-label" id="canvasLabel">Semnați aici ↑</div>
+                    </div>
+                    
+                    <div class="canvas-buttons">
+                        <button class="canvas-btn clear" onclick="clearSignature()">🗑️ Șterge</button>
+                        <button class="canvas-btn confirm" onclick="confirmSignature()">✓ Confirmă</button>
+                    </div>
+                    
+                    <div class="signature-status unsigned" id="signatureStatus">
+                        ❌ Nesemnat
+                    </div>
+                    
+                    <div class="signature-name" id="numeAngajat">_________________</div>
+                    <div class="signature-title">Angajat</div>
+                    <div class="signature-details">Clubul Vanilla</div>
+                    
+                    <div class="date-field">
+                        <span>Data:</span>
+                        <input type="date" id="dataAngajat">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FOOTER CU ȘTAMPILĂ ȘI SEMNĂTURĂ -->
+        <div class="footer-official">
+            <div class="footer-stamp">
+                <div class="stamp-text">SC OMERTA SRL</div>
+                <div style="font-size: 18px; margin: 3px 0;">☠</div>
+                <div class="stamp-text">VANILLA</div>
+            </div>
+            
+            <div class="footer-signature-box">
+                <div class="footer-signature-text">Creed Assasin</div>
+                <div class="footer-signature-info">
+                    <strong>CREED ASSASIN</strong><br>
+                    Director General - SC OMERTA SRL<br>
+                    Document verificat și aprobat
+                </div>
+            </div>
+            
+            <div class="footer-stamp" style="transform: rotate(-15deg);">
+                <div class="stamp-text">VERIFICAT</div>
+                <div style="font-size: 14px; margin: 3px 0;">✓</div>
+                <div class="stamp-text">APROBAT</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📅 Întocmit în 2 (două) exemplare, câte unul pentru fiecare parte.</p>
+            <p>📍 Locul: Clubul Vanilla, Los Santos, San Andreas</p>
+            <br>
+            <p><em>Acest document este proprietatea SC OMERTA SRL și este destinat exclusiv uzului intern.</em></p>
+            <p><em>Document valid pentru serverul RageMP GTA 5 - Roleplay</em></p>
+            <br>
+            <p style="color: #8b0000; font-weight: bold;">☠️ OMERTA - TĂCEREA ESTE DE AUR ☠️</p>
+        </div>
+        
+        <button class="print-btn" onclick="window.print()">🖨️ Printează Contractul</button>
+    </div>
+    
+    <script>
+        // CANVAS SIGNATURE SYSTEM
+        const canvas = document.getElementById('signatureCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let hasSignature = false;
+        
+        // Configurare stil desenare
+        ctx.strokeStyle = '#1a1a8b';
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        
+        // Funcții pentru mouse
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        canvas.addEventListener('mouseup', stopDrawing);
+        canvas.addEventListener('mouseout', stopDrawing);
+        
+        // Funcții pentru touch (mobil/tabletă)
+        canvas.addEventListener('touchstart', handleTouchStart);
+        canvas.addEventListener('touchmove', handleTouchMove);
+        canvas.addEventListener('touchend', stopDrawing);
+        
+        function startDrawing(e) {
+            isDrawing = true;
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+            document.getElementById('canvasLabel').style.display = 'none';
+        }
+        
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.stroke();
+            
+            [lastX, lastY] = [e.offsetX, e.offsetY];
+            hasSignature = true;
+        }
+        
+        function stopDrawing() {
+            isDrawing = false;
+        }
+        
+        function handleTouchStart(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            lastX = touch.clientX - rect.left;
+            lastY = touch.clientY - rect.top;
+            isDrawing = true;
+            document.getElementById('canvasLabel').style.display = 'none';
+        }
+        
+        function handleTouchMove(e) {
+            e.preventDefault();
+            if (!isDrawing) return;
+            
+            const touch = e.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const x = touch.clientX - rect.left;
+            const y = touch.clientY - rect.top;
+            
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            
+            lastX = x;
+            lastY = y;
+            hasSignature = true;
+        }
+        
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            hasSignature = false;
+            document.getElementById('canvasLabel').style.display = 'block';
+            document.getElementById('signatureStatus').className = 'signature-status unsigned';
+            document.getElementById('signatureStatus').innerHTML = '❌ Nesemnat';
+        }
+        
+        function confirmSignature() {
+            if (hasSignature) {
+                document.getElementById('signatureStatus').className = 'signature-status signed';
+                document.getElementById('signatureStatus').innerHTML = '✅ Semnătură confirmată';
+                alert('✅ Semnătura a fost confirmată cu succes!');
+            } else {
+                alert('⚠️ Vă rugăm să semnați în caseta de mai sus înainte de a confirma!');
+            }
+        }
+        
+        // Generează număr contract
+        document.getElementById('contractNr').textContent = Math.floor(Math.random() * 9000 + 1000);
+        
+        // Setează data curentă
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dataDirector').value = today;
+        document.getElementById('dataAngajat').value = today;
+        document.getElementById('dataAngajarii').value = today;
+        
+        // Actualizează numele angajatului când se completează
+        document.getElementById('numePrenume').addEventListener('input', function() {
+            document.getElementById('numeAngajat').textContent = this.value || '_________________';
+        });
+    </script>
+</body>
+</html>
